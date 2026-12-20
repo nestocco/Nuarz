@@ -50,8 +50,56 @@ body {
   animation: latido 6s ease-in-out infinite;
 }
 
+/*
+ * Látex: letras negras brillantes, con un reflejo horizontal y el borde
+ * encendido por el amarillo del cuásar que está detrás.
+ */
+.latex-texto {
+  background: linear-gradient(
+    180deg,
+    #3a3a42 0%,
+    #101013 38%,
+    #5a5a63 50%,
+    #0c0c0e 58%,
+    #1d1d22 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1px rgb(255 212 0 / 0.9))
+    drop-shadow(0 0 16px rgb(255 212 0 / 0.4));
+}
+
+/* Superficie de látex para los espacios de imagen sin foto */
+.latex-superficie {
+  background:
+    radial-gradient(120% 60% at 30% 20%, rgb(255 255 255 / 0.14), transparent 55%),
+    radial-gradient(80% 50% at 75% 85%, rgb(255 212 0 / 0.12), transparent 60%),
+    linear-gradient(160deg, #1c1c22 0%, #0a0a0b 60%, #16161a 100%);
+}
+
+/* El menú del celular aparece con un fundido corto al abrirse */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.menu-movil:not([hidden]) {
+  animation: aparecer 0.18s ease-out;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nuarz);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cuasar {
+  .cuasar,
+  .menu-movil:not([hidden]) {
     animation: none;
   }
 }
