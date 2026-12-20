@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Encabezado } from "@/components/Encabezado";
+import { Pie } from "@/components/Pie";
 
 // Fuentes alojadas en el propio proyecto (no dependen de Google al publicar).
 const unbounded = localFont({
@@ -30,7 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es-AR"
       className={`${unbounded.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Encabezado />
+        {children}
+        <Pie />
+      </body>
     </html>
   );
 }
