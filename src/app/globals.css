@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+ * Tema de Nuarz.
+ * Cada línea de producto podrá tener su propio tema; este es el tema oscuro
+ * (línea de látex) con el amarillo de Nuarz como acento.
+ */
+:root {
+  --noir: #0a0a0b;
+  --noir-soft: #16161a;
+  --humo: #8a8a93;
+  --blanco: #f4f4f0;
+  --nuarz: #ffd400;
+}
+
+@theme inline {
+  --color-noir: var(--noir);
+  --color-noir-soft: var(--noir-soft);
+  --color-humo: var(--humo);
+  --color-blanco: var(--blanco);
+  --color-nuarz: var(--nuarz);
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-space-grotesk);
+}
+
+body {
+  background: var(--noir);
+  color: var(--blanco);
+}
+
+::selection {
+  background: var(--nuarz);
+  color: var(--noir);
+}
+
+/* Brillo de cuásar: la "oscuridad que brilla" */
+@keyframes latido {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+.cuasar {
+  animation: latido 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuasar {
+    animation: none;
+  }
+}
